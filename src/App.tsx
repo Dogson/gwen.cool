@@ -1,11 +1,24 @@
+import { useCallback, useState } from "react";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
+import { Intro } from "./components/Intro";
 import { Profile } from "./components/Profile";
 import { Skills } from "./components/Skills";
 import { Projects } from "./components/Projects";
 import { Footer } from "./components/Footer";
 
+function shouldPlayIntro() {
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export default function App() {
+  const [playIntro] = useState(shouldPlayIntro);
+  const [showIntro, setShowIntro] = useState(playIntro);
+  const [sceneReady, setSceneReady] = useState(!playIntro);
+
+  const handleReveal = useCallback(() => setSceneReady(true), []);
+  const handleDone = useCallback(() => setShowIntro(false), []);
+
   return (
     <>
       <div
@@ -14,12 +27,13 @@ export default function App() {
       />
       <Nav />
       <main>
-        <Hero />
+        <Hero ready={sceneReady} />
         <Profile />
         <Skills />
         <Projects />
       </main>
       <Footer />
+      {showIntro && <Intro onReveal={handleReveal} onDone={handleDone} />}
     </>
   );
 }

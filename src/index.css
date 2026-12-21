@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-logo: "DM Serif Display", ui-serif, Georgia, "Times New Roman", serif;
 
   --color-paper: #f7f3ec;
   --color-paper-deep: #ece4d6;

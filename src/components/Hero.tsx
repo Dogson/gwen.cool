@@ -15,7 +15,11 @@ const item = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
 };
 
-export function Hero() {
+type HeroProps = {
+  ready?: boolean;
+};
+
+export function Hero({ ready = true }: HeroProps) {
   return (
     <section
       id="top"
@@ -33,7 +37,7 @@ export function Hero() {
       <motion.div
         variants={container}
         initial="hidden"
-        animate="visible"
+        animate={ready ? "visible" : "hidden"}
         className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12 lg:gap-12"
       >
         <div className="lg:col-span-7">
@@ -50,10 +54,10 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-7 text-[clamp(3.4rem,11vw,8.5rem)] leading-[0.9] text-ink"
+            className="mt-7 font-logo text-[clamp(3.4rem,11vw,8.5rem)] leading-[0.9] text-forest"
           >
             <span className="block">Gwenaël</span>
-            <span className="block italic text-forest">Girod</span>
+            <span className="block text-clay">Girod</span>
           </motion.h1>
 
           <motion.p

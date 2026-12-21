@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { navLinks, profile } from "../data/content";
 import { SocialLinks } from "./SocialLinks";
+import { Logo } from "./ui/Logo";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -41,11 +42,10 @@ export function Nav() {
             className="group flex items-center gap-2.5"
             onClick={() => setOpen(false)}
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-forest font-display text-[0.7rem] text-paper">
-              GG
-            </span>
-            <span className="font-display text-[0.95rem] tracking-tight">
-              Gwenaël Girod
+            <Logo className="h-8 w-auto shrink-0" />
+            <span className="font-logo text-[1.05rem] leading-none tracking-[-0.01em]">
+              <span className="text-forest">Gwenaël</span>{" "}
+              <span className="text-clay">Girod</span>
             </span>
           </a>
 
